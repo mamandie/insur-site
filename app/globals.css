@@ -68,3 +68,25 @@
 .hero h1 .hero-accent{font-weight:550;text-shadow:0 1px 1px rgb(0 0 0 / .9),0 3px 8px rgb(0 0 0 / .65)}
 .hero .eyebrow{font-size:14px;font-weight:700;text-shadow:0 1px 1px rgb(0 0 0 / .95),0 2px 6px rgb(0 0 0 / .8)}
 @media(max-width:600px){.hero .eyebrow{font-size:12px;letter-spacing:.13em}}
+
+/* A luminous gold pointer and fine halo, only for a mouse or trackpad. */
+.gold-cursor{display:none;position:fixed;top:0;left:0;width:0;height:0;pointer-events:none;z-index:2147483647;opacity:0;--cursor-dot:#f8bd0d;--cursor-ring:rgb(248 189 13 / .5);--cursor-glow:rgb(248 189 13 / .28)}
+.gold-cursor span{position:absolute;top:0;left:0;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.gold-cursor-ring{width:40px;height:40px;border:1px solid var(--cursor-ring);box-shadow:0 0 15px var(--cursor-glow);backdrop-filter:blur(2px);transition:width .25s ease,height .25s ease,border-color .25s ease,background-color .25s ease}
+.gold-cursor-dot{width:8px;height:8px;background:var(--cursor-dot);box-shadow:0 0 10px var(--cursor-dot)}
+.gold-cursor[data-visible=true]{opacity:1}
+.gold-cursor[data-hover=true] .gold-cursor-ring{width:60px;height:60px;border-color:var(--cursor-dot);background:var(--cursor-glow)}
+.gold-cursor[data-pressed=true] .gold-cursor-ring{width:32px;height:32px}
+html[data-theme=light] .gold-cursor{--cursor-dot:#a87912;--cursor-ring:rgb(138 100 27 / .65);--cursor-glow:rgb(168 121 18 / .2)}
+@media(hover:hover) and (pointer:fine) and (forced-colors:none){.gold-cursor{display:block}html[data-gold-cursor=active],html[data-gold-cursor=active] *{cursor:none!important}}
+@media(prefers-reduced-motion:reduce){.gold-cursor-ring{transition:none}}
+
+/* Three identical runs keep the expertise rail continuous across its seam. */
+.continuous-gallery .expertise-rail{--expertise-card-width:min(380px,32vw);--expertise-gap:22px;gap:var(--expertise-gap);scroll-snap-type:none;scrollbar-width:none;overflow-anchor:none;position:relative}
+.continuous-gallery .expertise-rail::-webkit-scrollbar{display:none}
+.expertise-track-group{display:flex;flex:0 0 auto;gap:var(--expertise-gap)}
+.expertise-track-group>.expertise-card{flex:0 0 var(--expertise-card-width);width:var(--expertise-card-width)}
+@media(max-width:1050px){.continuous-gallery .expertise-rail{--expertise-card-width:340px}}
+@media(max-width:800px){.continuous-gallery .expertise-rail{--expertise-card-width:320px;--expertise-gap:18px}.expertise-track-group>.expertise-card{min-height:430px}.continuous-gallery .gallery-controls{gap:18px}.continuous-gallery .gallery-controls>div{gap:8px}}
+@media(max-width:600px){.continuous-gallery .expertise-rail{--expertise-card-width:83vw}.expertise-track-group>.expertise-card{min-height:410px}.continuous-gallery .gallery-controls{flex-wrap:wrap;justify-content:space-between;gap:16px}.continuous-gallery .gallery-controls>div{display:flex}}
+@media(prefers-reduced-motion:reduce){.expertise-track-copy,.gallery-autoplay{display:none!important}.continuous-gallery .expertise-rail{scrollbar-width:thin}.continuous-gallery .expertise-rail::-webkit-scrollbar{display:block}}
