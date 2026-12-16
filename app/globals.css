@@ -85,6 +85,7 @@
 /* Lighter image overlays with a text shadow to keep the headings legible. */
 .page-banner[data-page="/expertises/transport-fonds-valeurs"] .banner-shade{opacity:.45}
 .page-banner:is(
+ [data-page="/a-propos"],
  [data-page="/engagements"],
  [data-page="/expertises/securite-cynophile"],
  [data-page="/expertises/gardiennage-surveillance-humaine"],
@@ -94,6 +95,7 @@
  [data-page="/expertises/protection-rapprochee"]
 ) .banner-shade{opacity:.65}
 .page-banner:is(
+ [data-page="/a-propos"],
  [data-page="/engagements"],
  [data-page="/expertises/transport-fonds-valeurs"],
  [data-page="/expertises/securite-cynophile"],
