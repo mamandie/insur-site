@@ -3,15 +3,18 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 
 const LETTER_INTERVAL = 0.095;
+const SUBTITLE_INTERVAL = 0.04;
 const SUBTITLE = 'Sécurité privée au Sénégal';
 const TITLE_LINES = ['L’exigence de sécurité,', 'l’excellence', 'opérationnelle.'];
-const TITLE_DELAY = 0.4 + SUBTITLE.length * LETTER_INTERVAL + 0.65;
+// Begin the title as soon as the subtitle's last letter finishes its 0.45s fade.
+const TITLE_DELAY = 0.4 + (Array.from(SUBTITLE).length - 1) * SUBTITLE_INTERVAL + 0.45;
 
 /** Reveal letters without changing word wrapping or the reserved text width. */
-function LetterReveal({ text, delay, offset = 0 }: {
+function LetterReveal({ text, delay, offset = 0, interval = LETTER_INTERVAL }: {
   text: string;
   delay: number;
   offset?: number;
+  interval?: number;
 }) {
   let position = offset;
 
@@ -26,7 +29,7 @@ function LetterReveal({ text, delay, offset = 0 }: {
         return (
           <span className="reveal-word" key={wordIndex}>
             {Array.from(word).map((letter, letterIndex) => {
-              const letterDelay = delay + position++ * LETTER_INTERVAL;
+              const letterDelay = delay + position++ * interval;
               return (
                 <span
                   key={letterIndex}
@@ -86,7 +89,7 @@ export function HeroTitle() {
       <p className="eyebrow" data-animated={animated}>
         <span className="sr-only">{SUBTITLE}</span>
         <span className="gold-line" aria-hidden="true" />
-        <LetterReveal key={`subtitle-${cycle}`} text={SUBTITLE} delay={0.4} />
+        <LetterReveal key={`subtitle-${cycle}`} text={SUBTITLE} delay={0.4} interval={SUBTITLE_INTERVAL} />
       </p>
       <h1 data-animated={animated}>
         <span className="sr-only">{TITLE_LINES.join(' ')}</span>
