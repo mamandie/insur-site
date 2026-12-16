@@ -1,6 +1,7 @@
 'use client';
 
 import { cloneElement, useEffect, useRef, useState, type ReactElement } from 'react';
+import { SectionTitle } from './section-title';
 
 type Card = ReactElement<{ duplicate?: boolean }>;
 
@@ -129,7 +130,11 @@ export function ExpertiseGallery({ cards }: { cards: Card[] }) {
   return (
     <section ref={section} className="expertise-section continuous-gallery" aria-labelledby="expertise-gallery-title">
       <div className="wrap section-top">
-        <div><p className="eyebrow">Nos domaines d’intervention</p><h2 id="expertise-gallery-title">Sept métiers.<br/><em>Une même exigence.</em></h2></div>
+        <SectionTitle
+          eyebrow="Nos domaines d’intervention"
+          lines={['Sept métiers.', 'Une même exigence.']}
+          id="expertise-gallery-title"
+        />
         <div className="gallery-controls">
           <a className="text-link" href="/expertises">Toutes nos expertises</a>
           <div>

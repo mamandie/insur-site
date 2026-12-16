@@ -44,7 +44,7 @@ function LetterReveal({ text, delay, offset = 0 }: {
   );
 }
 
-export function HeroTitle() {
+function useLetterAnimation() {
   const [cycle, setCycle] = useState(0);
   const [animated, setAnimated] = useState(false);
 
@@ -75,6 +75,12 @@ export function HeroTitle() {
     };
   }, []);
 
+  return { animated, cycle };
+}
+
+export function HeroTitle() {
+  const { animated, cycle } = useLetterAnimation();
+
   return (
     <>
       <p className="eyebrow" data-animated={animated}>
@@ -101,6 +107,24 @@ export function HeroTitle() {
           delay={TITLE_DELAY}
           offset={TITLE_LINES[0].length + TITLE_LINES[1].length + 2}
         />
+      </h1>
+    </>
+  );
+}
+
+export function BannerTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
+  const { animated, cycle } = useLetterAnimation();
+  const titleDelay = 0.4 + Array.from(eyebrow).length * LETTER_INTERVAL + 0.65;
+
+  return (
+    <>
+      <p className="eyebrow" data-animated={animated}>
+        <span className="sr-only">{eyebrow}</span>
+        <LetterReveal key={`eyebrow-${cycle}`} text={eyebrow} delay={0.4}/>
+      </p>
+      <h1 data-animated={animated}>
+        <span className="sr-only">{title}</span>
+        <LetterReveal key={`title-${cycle}`} text={title} delay={titleDelay}/>
       </h1>
     </>
   );

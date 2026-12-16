@@ -3,6 +3,7 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { ShieldCheck, CircleCheck, ClipboardCheck, Zap, LockKeyhole } from 'lucide-react';
 import { values } from '../lib/content';
+import { SectionTitle } from './section-title';
 
 const icons = [ShieldCheck, CircleCheck, ClipboardCheck, Zap, LockKeyhole];
 
@@ -23,10 +24,11 @@ export function HomeValues() {
     <section className="home-values-section" aria-labelledby="home-values-title">
       <div className="wrap">
         <div className="home-values-heading">
-          <div>
-            <p className="eyebrow">Nos engagements</p>
-            <h2 id="home-values-title">La confiance se construit<br/><em>par l’exigence.</em></h2>
-          </div>
+          <SectionTitle
+            eyebrow="Nos engagements"
+            lines={['La confiance se construit', 'par l’exigence.']}
+            id="home-values-title"
+          />
           <div className="home-values-intro">
             <p>Au-delà d’une présence, une manière d’agir.<br/>Cinq valeurs guident notre approche.</p>
             <a className="text-link" href="/engagements">Ce qui nous engage <span className="link-line"/></a>
