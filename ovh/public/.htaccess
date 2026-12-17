@@ -1,8 +1,11 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.html
+DirectorySlash Off
 ErrorDocument 404 /404.html
 
 RewriteEngine On
+RewriteOptions AllowNoSlash
+RewriteBase /
 
 # Both hostnames must have valid SSL certificates before this is uploaded.
 RewriteCond %{HTTP_HOST} ^(?:www\.)?insur\.sn$ [NC]
@@ -20,12 +23,9 @@ RewriteRule ^index\.html$ https://insur.sn/ [R=308,END,NE]
 RewriteRule ^(__PAGE_PATHS__)/+$ https://insur.sn/$1 [R=308,END,NE]
 
 RewriteRule ^api/contact/?$ api/contact.php [END]
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule ^ - [END]
 # Next exports RSC payload directories beside matching .html pages. Serve the
-# HTML before mod_dir sees those directories and appends a slash (redirect loop).
-RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^(.+)$ $1.html [END]
+# known HTML pages even when their URL also maps to a physical directory.
+RewriteRule ^(__PAGE_PATHS__)$ $1.html [END]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

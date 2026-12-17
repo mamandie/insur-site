@@ -22,7 +22,7 @@ assert json.loads(body) == expected, "La version publiée ne correspond pas au p
 count = 0
 for file in sorted(root.rglob("*.html")):
     relative = file.relative_to(root).as_posix()
-    if relative in ("404.html", "500.html"):
+    if relative in ("404.html", "500.html", "_not-found.html"):
         continue
     route = "/" if relative == "index.html" else "/" + relative.removesuffix(".html")
     status, final_url, actual, _ = read(origin + urllib.parse.quote(route))

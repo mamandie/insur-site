@@ -31,7 +31,7 @@ jobs:
       - name: Préparer PHP et ZIP
         run: |
           sudo apt-get update -qq
-          sudo apt-get install --yes --no-install-recommends php-cli php-curl php-mbstring zip
+          sudo apt-get install --yes --no-install-recommends php-cli php-curl php-mbstring zip apache2-bin
       - name: Installer les dépendances verrouillées
         run: npm ci --include=dev --include=optional
       - name: Vérifier TypeScript et les tests
@@ -44,6 +44,8 @@ jobs:
           SEO_INDEXABLE: ${{ vars.SEO_INDEXABLE || 'false' }}
       - name: Vérifier les pages et les formulaires PHP
         run: npm run check:ovh
+      - name: Vérifier les règles Apache avant publication
+        run: python3 scripts/check-ovh-apache.py
       - name: Conserver les fichiers vérifiés
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
