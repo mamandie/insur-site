@@ -178,3 +178,9 @@
 .home-values-section,.expertise-section.continuous-gallery{--section-grid-line:rgb(252 194 4 / .085);background-color:var(--surface);background-image:linear-gradient(90deg,var(--section-grid-line) 1px,transparent 1px),linear-gradient(var(--section-grid-line) 1px,transparent 1px);background-size:60px 60px;background-position:center top}
 html[data-theme=light] .home-values-section,html[data-theme=light] .expertise-section.continuous-gallery{--section-grid-line:rgb(252 194 4 / .22)}
 @media(max-width:600px){.home-values-section,.expertise-section.continuous-gallery{background-size:48px 48px}}
+
+/* A discreet portfolio credit shared by every page footer. */
+.footer-credits{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.footer-signature a{color:var(--gold);font-weight:600}
+.footer-signature a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.footer-credits{align-items:flex-start}}
