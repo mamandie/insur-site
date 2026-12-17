@@ -14,15 +14,16 @@ RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,END]
 
 # Redirect only browser requests for exported HTML, never internal rewrites.
 RewriteCond %{THE_REQUEST} "\s/+[^?\ ]*\.html(?:[?\ ]|$)" [NC]
-RewriteRule ^(__PAGE_PATHS__)\.html$ /$1 [R=308,END,NE]
+RewriteRule ^(__PAGE_PATHS__)\.html$ https://insur.sn/$1 [R=308,END,NE]
 RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\ ]|$)" [NC]
-RewriteRule ^index\.html$ / [R=308,END,NE]
-RewriteRule ^(__PAGE_PATHS__)/+$ /$1 [R=308,END,NE]
+RewriteRule ^index\.html$ https://insur.sn/ [R=308,END,NE]
+RewriteRule ^(__PAGE_PATHS__)/+$ https://insur.sn/$1 [R=308,END,NE]
 
 RewriteRule ^api/contact/?$ api/contact.php [END]
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [END]
+# Next exports RSC payload directories beside matching .html pages. Serve the
+# HTML before mod_dir sees those directories and appends a slash (redirect loop).
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [END]
 

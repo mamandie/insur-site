@@ -93,9 +93,5 @@ jobs:
           OVH_SFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
       - name: Contrôler les réponses publiques
         run: |
-          curl --fail --silent --show-error --retry 3 --retry-delay 5 https://insur.sn/ --output /tmp/insur-home.html
-          grep -q 'INSÛR' /tmp/insur-home.html
-          curl --fail --silent --show-error --location https://www.insur.sn/ --output /dev/null
-          curl --fail --silent --show-error --retry 3 --retry-delay 5 "https://insur.sn/deployment.json?revision=${GITHUB_SHA}" --output /tmp/insur-deployment.json
-          node -e 'const d = require("/tmp/insur-deployment.json"); if (d.revision !== process.env.GITHUB_SHA) throw new Error("La révision servie par OVH ne correspond pas au déploiement.");'
-          printf 'Site transféré : https://insur.sn\n' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/check-ovh-live.py
+          printf 'Site transféré et vérifié : https://insur.sn\n' >> "$GITHUB_STEP_SUMMARY"

@@ -46,3 +46,5 @@ insur-config.php
 
 # OS metadata
 .DS_Store
+__pycache__/
+*.pyc
