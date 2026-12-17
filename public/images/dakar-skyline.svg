@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="200" viewBox="0 0 1600 200" preserveAspectRatio="none" fill="none">
+  <path d="M0 147h45v-19h25v19h29v-41h23v41h16v-65h31v65h27v-29h36v29h37v-54h21v-19h11v19h20v54h27v-36h28v36h44v-48h19v-8h11v8h19v48h31c24-2 48-22 71-26 30-6 44-12 69-9 25 2 45 16 69 20 35 7 70 7 101-2l31-9 13-6 5-48h-4v-8h4V48h-3v-8h10V28h4v12h10v8h-3v11h4v8h-4l5 48c14 4 31 10 45 18 20 11 33 14 55 14h21v-32h25v32h19V89h34v58h22V64h29v83h18v-32h25v32h35v-36h22v-9h10v9h22v36h24v-25h28v25h23V92h30v55h32v-40h32v40h31v-24h35v24h29v-51h24v51h27v-32h30v32h50v53H0Z" fill="#09111D"/>
+  <path d="M0 147h45v-19h25v19h29v-41h23v41h16v-65h31v65h27v-29h36v29h37v-54h21v-19h11v19h20v54h27v-36h28v36h44v-48h19v-8h11v8h19v48h31c24-2 48-22 71-26 30-6 44-12 69-9 25 2 45 16 69 20 35 7 70 7 101-2l31-9 13-6 5-48h-4v-8h4V48h-3v-8h10V28h4v12h10v8h-3v11h4v8h-4l5 48c14 4 31 10 45 18 20 11 33 14 55 14h21v-32h25v32h19V89h34v58h22V64h29v83h18v-32h25v32h35v-36h22v-9h10v9h22v36h24v-25h28v25h23V92h30v55h32v-40h32v40h31v-24h35v24h29v-51h24v51h27v-32h30v32h50" stroke="#FCC204" stroke-opacity=".38" stroke-width="1.2" stroke-linejoin="round"/>
+  <g fill="#FCC204" fill-opacity=".22">
+    <path d="M145 91h4v5h-4zm12 0h4v5h-4zm-12 14h4v5h-4zm12 0h4v5h-4zm-12 14h4v5h-4zm12 0h4v5h-4zM988 99h4v6h-4zm12 0h4v6h-4zm-12 17h4v6h-4zm12 0h4v6h-4zM1043 74h4v5h-4zm11 0h4v5h-4zm-11 15h4v5h-4zm11 0h4v5h-4zm-11 15h4v5h-4zm11 0h4v5h-4zm-11 15h4v5h-4zm11 0h4v5h-4zM1270 102h4v5h-4zm11 0h4v5h-4zm-11 15h4v5h-4zm11 0h4v5h-4z"/>
+    <path d="m848 52-53 8 53 2zm21 0 53 8-53 2z" fill-opacity=".12"/>
+  </g>
+  <g fill="#09111D" stroke="#FCC204" stroke-opacity=".38" stroke-width="1.2" stroke-linejoin="round">
+    <path d="m609 117 10-21 12-16 1-19 7-9 5 4-2 21 14 9 11 13-6 5-16-10-6 4-5 21Z"/>
+    <path d="m640 70 20-10 18-15 4 4-14 19-17 13"/>
+    <path d="m655 95 5 17 12 9h-19l-11-19"/>
+    <circle cx="641" cy="47" r="6"/>
+    <path d="m674 50 1-13 7-4 5 6-4 10-4 5Z"/>
+    <circle cx="684" cy="28" r="4"/>
+    <path d="m619 101-17-13-10-16-5 2 6 21 17 19"/>
+    <circle cx="585" cy="65" r="5"/>
+    <path d="m582 73 6-2 10 18 5 21-12 10-13 2 8-20Z"/>
+  </g>
+  <path d="M0 174c100 0 100-5 200-5s100 5 200 5 100-5 200-5 100 5 200 5 100-5 200-5 100 5 200 5 100-5 200-5 100 5 200 5" stroke="#FCC204" stroke-opacity=".09"/>
+</svg>
