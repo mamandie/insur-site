@@ -13,6 +13,26 @@ npm start
 
 Stack : React / TypeScript / Vinext / Vite, Cloudflare Worker. Le dossier `public` de CE projet ne contient que les ressources destinées au site. Ne jamais copier le business plan qui se trouve dans le dossier `../public` du workspace.
 
+## Déploiement sur l’hébergement web OVH
+
+Le mode OVH utilise un export statique Next.js et une API PHP, sans serveur Node.js.
+Il préserve les sources et le mode de compilation Vinext de l’aperçu existant.
+
+```sh
+npm run build:ovh
+npm run check:ovh
+```
+
+Le paquet `outputs/insur-ovh.zip` contient un dossier `www` à transférer sur OVH,
+un exemple de configuration privée des formulaires et les instructions de transfert.
+Voir [le guide OVH](ovh/DEPLOIEMENT.md). L’envoi réel et l’indexation restent désactivés
+par défaut, comme dans l’aperçu. Le guide explique leur activation séparée.
+
+Le workflow GitHub Actions `deploy-ovh.yml` automatise ces étapes puis le transfert
+SFTP lors d’un push sur `prod` ou d’un lancement manuel depuis cette branche.
+Activer SFTP sur OVH et ajouter le secret GitHub `OVH_SFTP_PASSWORD` pour le mettre
+en service ; voir le guide ci-dessus. Aucun mot de passe ne doit être commité.
+
 ## Activer l’envoi des formulaires
 
 Le Worker valide la saisie côté serveur, le consentement, l’origine, la taille des données et un champ antispam. Il limite également les envois par IP en mémoire (protection indicative par instance, pas une limite globale persistante).

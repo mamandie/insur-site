@@ -1,0 +1,4 @@
+# Public host key observed 2026-12-17, before any authentication.
+# First-use trust: verify this key with OVH if its authenticity is in doubt.
+# Future changes fail closed; never replace automatically during deployment.
+ftp.cluster130.hosting.ovh.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK+v6Lr/30gISPJk8ViZ/esm/PYi97Bqxhr5Fn9Yt1kI

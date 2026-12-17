@@ -1,0 +1,101 @@
+name: Déployer INSÛR sur OVH
+
+on:
+  push:
+    branches: [prod]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never interrupt an in-progress file transfer with a newer deployment.
+concurrency:
+  group: ovh-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Construire et vérifier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Préparer Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Préparer PHP et ZIP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes --no-install-recommends php-cli php-curl php-mbstring zip
+      - name: Installer les dépendances verrouillées
+        run: npm ci --include=dev --include=optional
+      - name: Vérifier TypeScript et les tests
+        run: |
+          npm run typecheck
+          npm test
+      - name: Construire la version OVH
+        run: npm run build:ovh
+        env:
+          SEO_INDEXABLE: ${{ vars.SEO_INDEXABLE || 'false' }}
+      - name: Vérifier les pages et les formulaires PHP
+        run: npm run check:ovh
+      - name: Conserver les fichiers vérifiés
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: insur-ovh-${{ github.sha }}
+          path: outputs/ovh/www/
+          include-hidden-files: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  deploy:
+    name: Publier sur insur.sn
+    needs: build
+    if: github.ref == 'refs/heads/prod'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Vérifier la configuration du déploiement
+        env:
+          OVH_SFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+        run: |
+          if [ -z "$OVH_SFTP_PASSWORD" ]; then
+            echo '::error::Ajoutez le secret GitHub Actions OVH_SFTP_PASSWORD (mot de passe FTP/SFTP OVH), activez SFTP chez OVH, puis relancez ce workflow.'
+            exit 1
+          fi
+      - name: Récupérer le script de transfert
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Préparer Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Télécharger uniquement le site compilé
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: insur-ovh-${{ github.sha }}
+          path: outputs/ovh/www/
+      - name: Préparer le transfert chiffré
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes --no-install-recommends openssh-client sshpass
+      - name: Transférer le site en SFTP
+        run: node scripts/deploy-ovh.mjs
+        env:
+          OVH_SFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+      - name: Contrôler les réponses publiques
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 https://insur.sn/ --output /tmp/insur-home.html
+          grep -q 'INSÛR' /tmp/insur-home.html
+          curl --fail --silent --show-error --location https://www.insur.sn/ --output /dev/null
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 "https://insur.sn/deployment.json?revision=${GITHUB_SHA}" --output /tmp/insur-deployment.json
+          node -e 'const d = require("/tmp/insur-deployment.json"); if (d.revision !== process.env.GITHUB_SHA) throw new Error("La révision servie par OVH ne correspond pas au déploiement.");'
+          printf 'Site transféré : https://insur.sn\n' >> "$GITHUB_STEP_SUMMARY"

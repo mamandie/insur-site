@@ -1,0 +1,8 @@
+<?php
+// Rename to insur-config.php and upload OUTSIDE www, next to the www folder.
+// Never commit the real file or put it in www. Use file permissions 600.
+return [
+    'RESEND_API_KEY' => '',
+    'CONTACT_TO' => '', // Confirmed business recipient email.
+    'CONTACT_FROM' => '', // Sender/domain verified with Resend.
+];
