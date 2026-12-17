@@ -31,6 +31,20 @@
 @media(min-width:801px){.hero h1{font-size:clamp(44px,min(5.5vw,8.5svh),86px)}}
 @media(min-width:801px) and (max-height:760px){.hero .eyebrow{margin-bottom:18px}.hero-description{margin-top:18px}.hero-buttons{margin-top:22px}}
 
+/* Give the agents their own visible frame on mobile, with the message below. */
+@media(max-width:800px){
+ .hero{min-height:0;justify-content:flex-start}
+ .hero>video{position:relative;inset:auto;flex:none;z-index:0;height:clamp(260px,42svh,420px);object-fit:cover;object-position:70% top;transform:none}
+ .hero-content{margin-block:0;padding-block:28px 24px}
+ .hero .eyebrow{margin-bottom:18px}
+ .hero h1{font-size:clamp(32px,8vw,48px);line-height:1.14}
+ .hero-description{max-width:34rem;margin-top:20px;font-size:15px;line-height:1.7}
+ .hero-buttons{max-width:none;margin-top:24px}
+ .hero-bottom{margin-top:0;gap:18px 12px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ .hero-promise{justify-self:stretch;font-size:15px}
+ .video-toggle{min-height:44px}
+}
+
 /* Slow letter reveal; text keeps its final space in the layout. */
 .reveal-word{display:inline-block;white-space:nowrap}
 .reveal-letter{display:inline-block;opacity:1}
