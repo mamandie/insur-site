@@ -56,6 +56,10 @@ html[data-theme=light] .site-header[data-scrolled=true]{background:rgb(255 255 2
  .hero-promise{justify-self:stretch;font-size:14px}
  .video-toggle{min-height:44px}
 }
+@media(max-width:480px){
+ .hero-buttons{align-items:center}
+ .hero-buttons>.button{width:min(100%,260px)}
+}
 
 /* Slow letter reveal; text keeps its final space in the layout. */
 .reveal-word{display:inline-block;white-space:nowrap}
