@@ -30,8 +30,10 @@ jobs:
           cache: npm
       - name: Préparer PHP et ZIP
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install --yes --no-install-recommends php-cli php-curl php-mbstring zip apache2-bin
+          # Use Ubuntu sources only: unrelated runner repositories can be unavailable.
+          apt_options=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
+          sudo apt-get "${apt_options[@]}" update -qq
+          sudo apt-get "${apt_options[@]}" install --yes --no-install-recommends php-cli php-curl php-mbstring zip apache2-bin
       - name: Installer les dépendances verrouillées
         run: npm ci --include=dev --include=optional
       - name: Vérifier TypeScript et les tests
@@ -87,8 +89,10 @@ jobs:
           path: outputs/ovh/www/
       - name: Préparer le transfert chiffré
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install --yes --no-install-recommends openssh-client sshpass
+          # Keep the same Ubuntu-only package sources as the build job.
+          apt_options=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=3)
+          sudo apt-get "${apt_options[@]}" update -qq
+          sudo apt-get "${apt_options[@]}" install --yes --no-install-recommends openssh-client sshpass
       - name: Transférer le site en SFTP
         run: node scripts/deploy-ovh.mjs
         env:
