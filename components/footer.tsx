@@ -46,9 +46,8 @@ export function Footer() {
       </div>
 
       <div className="footer-contact">
-        <span className="footer-contact-label">Construisons la confiance</span>
-        <h2>Votre sécurité.<br /><span>Notre priorité.</span></h2>
-        <p>Parlons de vos besoins et de la protection de ce qui compte pour vous.</p>
+        <h2>Votre sécurité. <span>Notre priorité.</span></h2>
+        <p>Échangeons sur vos besoins.</p>
         <a className="footer-contact-link" href="/contact">Nous contacter<ArrowUpRight size={18} aria-hidden="true" /></a>
       </div>
     </div>
