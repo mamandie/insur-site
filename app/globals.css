@@ -32,6 +32,9 @@ html[data-theme=light] .site-header[data-scrolled=true]{background:rgb(255 255 2
 @media(max-width:1100px){.hero-bottom{display:grid;grid-template-columns:1fr auto;gap:16px}.hero-promise{order:-1;grid-column:1/-1;justify-self:center}.hero-content{padding-bottom:200px}}
 @media(max-width:480px){.hero-promise{gap:12px;padding:12px 14px 12px 12px}.hero-promise>svg{width:40px;height:40px;padding:8px}.hero-content{padding-bottom:220px}}
 
+/* A visible gesture target when Safari declines autoplay. */
+.hero-play{position:absolute;top:clamp(80px,12svh,140px);left:50%;transform:translateX(-50%);z-index:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border:1px solid #ffffff80;border-radius:30px;background:#0b142ae6;color:#fff;white-space:nowrap;backdrop-filter:blur(8px)}
+
 /* Reversible opening-video crop: keep the lower edge outside the visible frame. */
 .hero{min-height:100svh;height:auto;max-height:none;flex-direction:column;justify-content:center}
 .hero>video{transform:scale(1.2);transform-origin:center top}
